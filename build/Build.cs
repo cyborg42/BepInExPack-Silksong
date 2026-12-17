@@ -22,7 +22,7 @@ partial class Build : FalloutBuild
 
     readonly AbsolutePath BinDir = RootDirectory / "bin";
 
-    readonly string BepInExVersion = "5.4.23.4";
+    readonly string BepInExVersion = "5.4.23.6";
 
     [NuGetPackage(
         packageId: "minver-cli",
@@ -74,9 +74,13 @@ partial class Build : FalloutBuild
                 ct.ThrowIfCancellationRequested();
 
                 Match match = AssetMatcher().Match(asset.Name);
-                if (match.Success && match.Groups["architecture"].Value == "x64")
+                if (!match.Success)
+                    return;
+
+                string targetName = match.Groups["platform"].Value;
+                string architecture = targetName == "macos" ? "universal" : "x64";
+                if (match.Groups["architecture"].Value == architecture)
                 {
-                    string targetName = match.Groups["platform"].Value;
                     string targetFileName = $"{targetName}.zip";
                     AbsolutePath unzippedTargetPath = BuildStaging / targetName;
                     AbsolutePath assetTargetPath = BuildStaging / targetFileName;

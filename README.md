@@ -4,8 +4,9 @@
 
 This is the version of BepInEx specifically tailored for Hollow Knight: Silksong.
 
-The exact version is `BepInEx_win_x64_5.4.23.4.zip` from https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.4
-with changes for better cross-platform support (enumerated below).
+The pack combines the Windows x64, Linux x64 and macOS Universal builds of
+[BepInEx 5.4.23.6](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6). On Apple Silicon,
+the launcher prefers native arm64. Intel Macs use x86_64.
 
 BepInEx is a general purpose framework for Unity modding.
 BepInEx includes tools and libraries to
@@ -19,8 +20,7 @@ BepInEx is currently [one of the most popular modding tools for Unity on GitHub]
 
 ## This pack's contents
 
-This pack is preconfigured and usable for x64 Unity games.
-In particular, it includes a preconfigured `BepInEx.cfg` file with our recommended default configuration. Plugin developers
+This pack includes a preconfigured `BepInEx.cfg` file with our recommended default configuration. Plugin developers
 may also want to set Logging.Console.Enabled to true.
 
 It also includes a launcher script (run_bepinex.sh) with executable name set for both Linux and Mac, along with
@@ -42,7 +42,13 @@ If you are installing this manually, do the following
 
 1. Extract the archive into a folder. **Do not extract into the game folder.**
 2. Move the contents of `BepInExPack` folder into the game folder (where the game executable is located).
-3. Run the game. If everything runs correctly, you will see BepInEx console pop up on your desktop.
+3. On macOS, set **Steam → Properties → General → Launch Options** to `/bin/sh ./run_bepinex.sh %command%`.
+   Remove any previous `arch -x86_64` prefix. The launcher chooses the architecture.
+4. Start the game and check `BepInEx/LogOutput.log` for `Chainloader startup complete`.
+   On Apple Silicon, the `System platform` line should include `ARM`.
+
+If a mod requires an Intel-only native library, set `archpreference="x86_64"` in
+`run_bepinex.sh` to run under Rosetta 2. Restore `archpreference="arm64,x86_64"` to prefer native execution again.
 
 ## Useful links
 
